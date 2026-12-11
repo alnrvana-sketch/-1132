@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "variant": 3,
+    "title": "Мостовой переход — Вариант 03",
+    "createdAt": "2026-12-12T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "author": "Бадер Иван",
+    "group": "1132"
+  },
+  "passport": {
+    "watercourse": "Водоток-03",
+    "siteName": "Учебный створ 03",
+    "obstacleType": "река",
+    "totalWidth_m": 103.0,
+    "channelWidth_m": 65.9,
+    "averageDepth_m": 1.8,
+    "flowVelocity_ms": 0.8,
+    "riverSlope_permille": 0.48,
+    "lowWaterLevel_m": 101.2,
+    "highWaterLevel_m": 102.75,
+    "leftBankElevation_m": 105.35,
+    "rightBankElevation_m": 104.55,
+    "soilType": "Суглинок",
+    "soilLayerThickness_m": 4.1,
+    "groundwaterDepth_m": 1.2,
+    "notes": "Исходные значения взяты из банка индивидуальных вариантов ПЗ-30. Данные условные, синтетические."
+  },
+  "hydrology": {},
+  "geology": {},
+  "alternatives": [],
+  "calculations": {},
+  "economics": {},
+  "analysis": {},
+  "report": {}
+}
