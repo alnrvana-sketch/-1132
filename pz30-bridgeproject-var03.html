@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>МостПроект — ПЗ-30, вариант 3</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17243a;--muted:#66758d;--line:#dce4ef;--blue:#2459a6;--soft:#eaf1fb;--red:#b83232;--green:#23774c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-weight:850;letter-spacing:.13em;color:var(--blue)}.sub{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:400}
+.chip{background:var(--soft);border-radius:20px;padding:7px 12px;color:var(--blue);font-size:12px;font-weight:800}
+.wrap{max-width:1280px;margin:auto;padding:22px}
+.warning{background:#fff8e9;border:1px solid #f1dfb8;border-radius:12px;padding:13px 15px;color:#745318;font-size:13px;margin-bottom:17px}
+.hero{display:flex;justify-content:space-between;gap:15px;align-items:flex-end;flex-wrap:wrap;margin:15px 0 20px}
+h1{font-size:30px;line-height:1.15;margin:0 0 6px}p{margin:0}.muted{color:var(--muted);font-size:13px}
+.student{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--muted)}.student b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:225px 1fr;gap:18px;align-items:start}
+nav,.card{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 8px 26px rgba(20,50,90,.06)}
+nav{padding:10px;position:sticky;top:15px}.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:10px;border-radius:9px;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer}.navbtn.active,.navbtn:hover{background:var(--soft);color:var(--blue)}
+main{min-width:0}.card{padding:20px;margin-bottom:17px}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:15px}
+h2{font-size:18px;margin:0 0 5px}.tag{background:var(--soft);border-radius:20px;padding:5px 9px;color:var(--blue);font-size:11px;font-weight:800;white-space:nowrap}
+.section{font-size:13px;font-weight:800;color:var(--blue);padding-bottom:7px;border-bottom:1px solid var(--line);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field{margin-bottom:9px;min-width:0}
+label{display:block;font-size:12px;font-weight:750;color:#4e5e77;margin-bottom:5px}
+.unit{color:#8794a7;font-weight:500}input,select,textarea{width:100%;padding:10px;border:1px solid #d5deea;border-radius:9px;font:13px "Segoe UI",Arial;background:#fff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6b95d0;box-shadow:0 0 0 3px #2459a61c}input.invalid,select.invalid{border-color:var(--red);background:#fffafa}
+.err{color:var(--red);font-size:10px;min-height:14px;margin-top:3px}textarea{min-height:64px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{border:1px solid #ccd9ea;background:#fff;color:var(--blue);border-radius:9px;padding:10px 13px;font-weight:800;font-size:12px;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn.danger{color:var(--red);border-color:#eccaca}
+.message{margin-top:12px;padding:10px 12px;border-radius:9px;background:#e9f6ef;color:var(--green);font-size:12px}.message.bad{background:#fff0f0;color:var(--red)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:13px 0}
+.metric{background:var(--soft);border:1px solid #dae7f8;border-radius:12px;padding:14px}.metric small{display:block;color:#526b90;font-weight:750}.metric strong{display:block;color:#163f7d;font-size:25px;margin:3px 0}.metric em{font-size:10px;color:#6b7e9c;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{font-size:10px;color:#586a86;background:#f3f6fb;text-transform:uppercase}
+.panel{display:none}.panel.active{display:block}.placeholder{text-align:center;padding:65px 20px}.placeholder h2{margin-bottom:8px}.placeholder p{color:var(--muted);font-size:13px}
+footer{text-align:center;color:#8390a3;font-size:11px;line-height:1.7;margin-top:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow-x:auto;gap:4px}.navbtn{white-space:nowrap;width:auto;flex:0 0 auto}}
+@media(max-width:600px){.wrap{padding:13px}.grid,.metrics{grid-template-columns:1fr}.card{padding:15px}h1{font-size:25px}.actions .btn{flex:1 1 130px}}
+@media print{header,nav,.warning,.actions{display:none!important}body{background:#fff}.wrap{padding:0}.layout{display:block}.panel{display:none!important}#passport{display:block!important}.card{box-shadow:none;border:1px solid #aaa;break-inside:avoid}.metric{background:#eee!important}.message{display:none}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">МОСТПРОЕКТ</div><div class="sub">Учебная система инженера-проектировщика мостовых переходов</div></div><div class="chip">Вариант 03 · <span id="saveState">данные загружены</span></div></header>
+<div class="wrap">
+<div class="warning"><b>⚠ Учебная модель. Не применять для реального проектирования.</b><br>Все исходные данные синтетические. Приложение не выполняет инженерное проектирование и не оценивает безопасность мостов.</div>
+<div class="hero"><div><h1>Паспорт мостового перехода</h1><p class="muted">Практическая работа №30 · рабочее ядро системы</p></div><div class="student">Выполнил: <b>Бадер Иван</b><br>Группа: <b>1132</b></div></div>
+<div class="layout">
+<nav aria-label="Модули">
+<button class="navbtn active" data-tab="passport">▤ Паспорт проекта</button>
+<button class="navbtn" data-tab="hydrology">≈ Гидрология · следующий этап</button>
+<button class="navbtn" data-tab="geology">▦ Геология · следующий этап</button>
+<button class="navbtn" data-tab="alternatives">⇄ Варианты перехода · следующий этап</button>
+<button class="navbtn" data-tab="calculations">∑ Учебные расчёты · следующий этап</button>
+<button class="navbtn" data-tab="analysis">▥ Сравнение · следующий этап</button>
+<button class="navbtn" data-tab="economics">₽ Экономика · следующий этап</button>
+<button class="navbtn" data-tab="assistant">✧ ИИ-помощник · следующий этап</button>
+<button class="navbtn" data-tab="report">▧ Итоговый отчёт · следующий этап</button>
+</nav>
+<main>
+<section class="panel active" id="passport">
+<div class="card">
+<div class="cardhead"><div><h2>Исходные данные учебного объекта</h2><p class="muted">Значения предзаполнены по индивидуальной карточке варианта 03.</p></div><span class="tag">Активный модуль</span></div>
+<form id="passportForm" novalidate>
+<div class="section">1. Идентификация проекта</div>
+<div class="grid">
+<div class="field"><label for="variant">Номер варианта (1–30)</label><input id="variant" value="3"><div class="err" id="e-variant"></div></div>
+<div class="field"><label for="projectTitle">Название проекта</label><input id="projectTitle" value="Мостовой переход — Вариант 03"><div class="err" id="e-projectTitle"></div></div>
+<div class="field"><label for="watercourse">Название условного водотока</label><input id="watercourse" value="Водоток-03"><div class="err" id="e-watercourse"></div></div>
+<div class="field"><label for="siteName">Название учебного створа</label><input id="siteName" value="Учебный створ 03"><div class="err" id="e-siteName"></div></div>
+<div class="field"><label for="obstacleType">Тип водного препятствия</label><select id="obstacleType"><option selected>река</option><option>канал</option><option>водохранилище</option><option>другое</option></select><div class="err" id="e-obstacleType"></div></div>
+</div>
+<div class="section">2. Параметры водотока</div>
+<div class="grid">
+<div class="field"><label for="totalWidth">Общая ширина водной преграды <span class="unit">м</span></label><input id="totalWidth" inputmode="decimal" value="103,0"><div class="err" id="e-totalWidth"></div></div>
+<div class="field"><label for="channelWidth">Ширина активного русла <span class="unit">м</span></label><input id="channelWidth" inputmode="decimal" value="65,9"><div class="err" id="e-channelWidth"></div></div>
+<div class="field"><label for="averageDepth">Средняя глубина <span class="unit">м</span></label><input id="averageDepth" inputmode="decimal" value="1,8"><div class="err" id="e-averageDepth"></div></div>
+<div class="field"><label for="flowVelocity">Средняя скорость течения <span class="unit">м/с</span></label><input id="flowVelocity" inputmode="decimal" value="0,80"><div class="err" id="e-flowVelocity"></div></div>
+<div class="field"><label for="riverSlope">Продольный уклон водотока <span class="unit">‰</span></label><input id="riverSlope" inputmode="decimal" value="0,48"><div class="err" id="e-riverSlope"></div></div>
+</div>
+<div class="section">3. Уровни воды и берега</div>
+<div class="grid">
+<div class="field"><label for="lowWater">Отметка низкого уровня воды <span class="unit">м</span></label><input id="lowWater" inputmode="decimal" value="101,20"><div class="err" id="e-lowWater"></div></div>
+<div class="field"><label for="highWater">Отметка высокого уровня воды <span class="unit">м</span></label><input id="highWater" inputmode="decimal" value="102,75"><div class="err" id="e-highWater"></div></div>
+<div class="field"><label for="leftBank">Отметка левого берега <span class="unit">м</span></label><input id="leftBank" inputmode="decimal" value="105,35"><div class="err" id="e-leftBank"></div></div>
+<div class="field"><label for="rightBank">Отметка правого берега <span class="unit">м</span></label><input id="rightBank" inputmode="decimal" value="104,55"><div class="err" id="e-rightBank"></div></div>
+</div>
+<div class="section">4. Предварительные грунтовые сведения</div>
+<div class="grid">
+<div class="field"><label for="soilType">Тип верхнего слоя грунта</label><select id="soilType"><option>Песок мелкий</option><option>Супесь</option><option selected>Суглинок</option><option>Песок средней крупности</option><option>Галечный грунт</option><option>Глина</option></select><div class="err" id="e-soilType"></div></div>
+<div class="field"><label for="soilLayerThickness">Мощность верхнего слоя <span class="unit">м</span></label><input id="soilLayerThickness" inputmode="decimal" value="4,1"><div class="err" id="e-soilLayerThickness"></div></div>
+<div class="field"><label for="groundwaterDepth">Глубина подземных вод <span class="unit">м</span></label><input id="groundwaterDepth" inputmode="decimal" value="1,2"><div class="err" id="e-groundwaterDepth"></div></div>
+</div>
+<div class="field"><label for="notes">Примечание</label><textarea id="notes">Исходные значения взяты из банка индивидуальных вариантов ПЗ-30. Данные условные, синтетические.</textarea><div class="err" id="e-notes"></div></div>
+<div id="message" class="message">Поля заполнены по карточке варианта 03.</div>
+<div class="actions">
+<button class="btn primary" type="button" id="save">✓ Сохранить</button>
+<button class="btn" type="button" id="export">↓ Экспорт JSON</button>
+<button class="btn" type="button" id="import">↑ Импорт JSON</button>
+<button class="btn" type="button" id="print">▤ Печать паспорта</button>
+<button class="btn" type="button" id="sample">↺ Вернуть вариант 03</button>
+<button class="btn danger" type="button" id="clear">Очистить проект</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<p class="muted" id="lastSaved" style="font-size:11px;margin-top:10px">Последнее сохранение: ещё не выполнялось.</p>
+</form>
+</div>
+<div class="card">
+<div class="cardhead"><div><h2>Автоматическая сводка</h2><p class="muted">Рассчитываются только два описательных показателя, предусмотренные заданием.</p></div><span class="tag">Без инженерных расчётов</span></div>
+<div class="metrics">
+<div class="metric"><small>Разность ширин, м</small><strong id="difference">37,1</strong><em>Общая ширина − ширина русла</em></div>
+<div class="metric"><small>Доля активного русла, %</small><strong id="share">64,0%</strong><em>Ширина русла ÷ общая ширина × 100</em></div>
+</div>
+<table><thead><tr><th>Показатель</th><th>Значение</th></tr></thead><tbody id="summary">
+<tr><td>Водоток / створ</td><td>Водоток-03 / Учебный створ 03</td></tr>
+<tr><td>Ширина преграды / русла</td><td>103,0 / 65,9 м</td></tr>
+<tr><td>Глубина / скорость / уклон</td><td>1,8 м / 0,80 м/с / 0,48‰</td></tr>
+<tr><td>Низкий / высокий уровень</td><td>101,20 / 102,75 м</td></tr>
+<tr><td>Грунт / мощность / подземные воды</td><td>Суглинок / 4,1 / 1,2 м</td></tr>
+</tbody></table>
+<div class="message">Учебные отметки уровней и берегов заданы в одной условной системе высот. Это не материалы инженерных изысканий.</div>
+</div>
+</section>
+<section class="panel card placeholder" id="placeholder"><div style="font-size:35px">🧩</div><h2 id="placeholderTitle">Следующий этап</h2><p>Модуль будет реализован в следующих практических работах. В ПЗ-30 активен только паспорт проекта; будущие разделы не имитируют готовые вычисления.</p></section>
+</main></div>
+<footer><b>Бадер Иван · группа 1132 · вариант 03</b><br>Учебные синтетические данные. Результаты не являются проектной документацией.<br>Для переноса между браузерами используйте экспорт и импорт JSON.</footer>
+</div>
+<script>
+'use strict';
+const KEY='mostproekt_project_v1';
+const ids=['variant','projectTitle','watercourse','siteName','obstacleType','totalWidth','channelWidth','averageDepth','flowVelocity','riverSlope','lowWater','highWater','leftBank','rightBank','soilType','soilLayerThickness','groundwaterDepth','notes'];
+const numeric=['variant','totalWidth','channelWidth','averageDepth','flowVelocity','riverSlope','lowWater','highWater','leftBank','rightBank','soilLayerThickness','groundwaterDepth'];
+const defaults={variant:'3',projectTitle:'Мостовой переход — Вариант 03',watercourse:'Водоток-03',siteName:'Учебный створ 03',obstacleType:'река',totalWidth:'103,0',channelWidth:'65,9',averageDepth:'1,8',flowVelocity:'0,80',riverSlope:'0,48',lowWater:'101,20',highWater:'102,75',leftBank:'105,35',rightBank:'104,55',soilType:'Суглинок',soilLayerThickness:'4,1',groundwaterDepth:'1,2',notes:'Исходные значения взяты из банка индивидуальных вариантов ПЗ-30. Данные условные, синтетические.'};
+const el=id=>document.getElementById(id);
+function number(id){return Number(String(el(id).value).trim().replace(/\s/g,'').replace(',','.'))}
+function raw(id){return el(id).value.trim()}
+function fmt(n,d){return Number.isFinite(n)?n.toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'}
+function error(id,text){el(id).classList.toggle('invalid',!!text);el('e-'+id).textContent=text||''}
+function values(){const o={};ids.forEach(id=>o[id]=numeric.includes(id)?number(id):raw(id));return o}
+function validate(){
+ let ok=true;const v=values();
+ ['projectTitle','watercourse','siteName','obstacleType','soilType'].forEach(id=>{const e=raw(id)?'':'Заполните обязательное поле.';error(id,e);if(e)ok=false});
+ let e=Number.isInteger(v.variant)&&v.variant>=1&&v.variant<=30?'':'Укажите целое число от 1 до 30.';error('variant',e);if(e)ok=false;
+ ['totalWidth','channelWidth','averageDepth','riverSlope','soilLayerThickness','groundwaterDepth'].forEach(id=>{let m=!raw(id)?'Заполните поле.':!Number.isFinite(v[id])?'Введите число (точка или запятая).':v[id]<=0?'Значение должно быть положительным.':'';error(id,m);if(m)ok=false});
+ let m=!raw('flowVelocity')?'Заполните поле.':!Number.isFinite(v.flowVelocity)?'Введите число.':v.flowVelocity<0?'Значение не может быть отрицательным.':'';error('flowVelocity',m);if(m)ok=false;
+ ['lowWater','highWater','leftBank','rightBank'].forEach(id=>{let x=!raw(id)?'Заполните поле.':!Number.isFinite(v[id])?'Введите числовое значение.':'';error(id,x);if(x)ok=false});
+ if(Number.isFinite(v.totalWidth)&&Number.isFinite(v.channelWidth)&&v.channelWidth>v.totalWidth){error('channelWidth','Ширина активного русла не должна превышать общую ширину.');ok=false}
+ if(Number.isFinite(v.lowWater)&&Number.isFinite(v.highWater)&&v.highWater<=v.lowWater){error('highWater','Высокий уровень должен быть выше низкого.');ok=false}
+ el('message').classList.toggle('bad',!ok);el('message').textContent=ok?'Проверка ввода пройдена. Данные можно сохранить и экспортировать.':'Есть ошибки ввода. Исправьте отмеченные поля — некорректный паспорт не сохраняется.';
+ return ok
+}
+function updateSummary(){
+ const v=values(),good=Number.isFinite(v.totalWidth)&&Number.isFinite(v.channelWidth)&&v.totalWidth>0&&v.channelWidth>=0&&v.channelWidth<=v.totalWidth;
+ el('difference').textContent=good?fmt(v.totalWidth-v.channelWidth,1):'—';
+ el('share').textContent=good?fmt(v.channelWidth/v.totalWidth*100,1)+'%':'—';
+ const rows=[
+ ['Водоток / створ',(raw('watercourse')||'—')+' / '+(raw('siteName')||'—')],
+ ['Ширина преграды / русла',fmt(v.totalWidth,1)+' / '+fmt(v.channelWidth,1)+' м'],
+ ['Глубина / скорость / уклон',fmt(v.averageDepth,1)+' м / '+fmt(v.flowVelocity,2)+' м/с / '+fmt(v.riverSlope,2)+'‰'],
+ ['Низкий / высокий уровень',fmt(v.lowWater,2)+' / '+fmt(v.highWater,2)+' м'],
+ ['Грунт / мощность / подземные воды',(raw('soilType')||'—')+' / '+fmt(v.soilLayerThickness,1)+' / '+fmt(v.groundwaterDepth,1)+' м']
+ ];
+ el('summary').innerHTML=rows.map(r=>'<tr><td>'+escapeHtml(r[0])+'</td><td>'+escapeHtml(r[1])+'</td></tr>').join('');
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildProject(){
+ const v=values(),now=new Date().toISOString();let created=now;
+ try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.project&&old.project.createdAt)created=old.project.createdAt}catch(_){}
+ return {schemaVersion:1,project:{variant:v.variant,title:v.projectTitle,createdAt:created,updatedAt:now,author:'Бадер Иван',group:'1132'},
+ passport:{watercourse:v.watercourse,siteName:v.siteName,obstacleType:v.obstacleType,totalWidth_m:v.totalWidth,channelWidth_m:v.channelWidth,averageDepth_m:v.averageDepth,flowVelocity_ms:v.flowVelocity,riverSlope_permille:v.riverSlope,lowWaterLevel_m:v.lowWater,highWaterLevel_m:v.highWater,leftBankElevation_m:v.leftBank,rightBankElevation_m:v.rightBank,soilType:v.soilType,soilLayerThickness_m:v.soilLayerThickness,groundwaterDepth_m:v.groundwaterDepth,notes:v.notes},
+ hydrology:{},geology:{},alternatives:[],calculations:{},economics:{},analysis:{},report:{}}
+}
+function saved(date){el('saveState').textContent='сохранено локально';el('lastSaved').textContent='Последнее сохранение: '+new Date(date).toLocaleString('ru-RU')}
+function save(quiet){
+ if(!validate())return false;
+ const data=buildProject();try{localStorage.setItem(KEY,JSON.stringify(data));saved(data.project.updatedAt);if(!quiet)el('message').textContent='Проект сохранён в localStorage этого браузера.';return true}
+ catch(e){el('message').classList.add('bad');el('message').textContent='Ошибка сохранения: '+e.message;return false}
+}
+function shape(d){return d&&d.schemaVersion===1&&d.project&&d.passport&&d.hydrology&&d.geology&&Array.isArray(d.alternatives)&&d.calculations&&d.economics&&d.analysis&&d.report}
+function fill(d){
+ const p=d.passport,q=d.project,vals={variant:q.variant,projectTitle:q.title,watercourse:p.watercourse,siteName:p.siteName,obstacleType:p.obstacleType,totalWidth:p.totalWidth_m,channelWidth:p.channelWidth_m,averageDepth:p.averageDepth_m,flowVelocity:p.flowVelocity_ms,riverSlope:p.riverSlope_permille,lowWater:p.lowWaterLevel_m,highWater:p.highWaterLevel_m,leftBank:p.leftBankElevation_m,rightBank:p.rightBankElevation_m,soilType:p.soilType,soilLayerThickness:p.soilLayerThickness_m,groundwaterDepth:p.groundwaterDepth_m,notes:p.notes};
+ ids.forEach(id=>el(id).value=vals[id]===undefined||vals[id]===null?'':numeric.includes(id)?String(vals[id]).replace('.',','):String(vals[id]));
+ updateSummary();return validate()
+}
+function exportJSON(){
+ if(!validate())return;const blob=new Blob([JSON.stringify(buildProject(),null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='MostProekt_Variant03_Bader_Ivan.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ el('message').classList.remove('bad');el('message').textContent='JSON-файл сформирован. Для переноса импортируйте его на опубликованной странице.'
+}
+async function importJSON(file){
+ if(!file)return;try{const d=JSON.parse(await file.text());if(!shape(d))throw new Error('Структура JSON или schemaVersion не соответствует проекту.');
+ if(!fill(d))throw new Error('В импортированном паспорте есть некорректные поля.');if(!save(true))throw new Error('Не удалось сохранить импорт.');
+ el('message').classList.remove('bad');el('message').textContent='Импорт выполнен: данные восстановлены из JSON и сохранены в localStorage.'
+ }catch(e){el('message').classList.add('bad');el('message').textContent='Ошибка импорта: '+e.message}finally{el('file').value=''}
+}
+function sample(){ids.forEach(id=>el(id).value=defaults[id]);updateSummary();save(true);el('message').classList.remove('bad');el('message').textContent='Данные варианта 03 восстановлены из индивидуальной карточки.'}
+function clearProject(){
+ if(!confirm('Очистить паспорт и удалить сохранённый проект из этого браузера?'))return;
+ localStorage.removeItem(KEY);ids.forEach(id=>el(id).value=id==='variant'?'3':id==='obstacleType'?'река':id==='soilType'?'Суглинок':'');
+ el('lastSaved').textContent='Последнее сохранение: проект очищен.';el('saveState').textContent='проект очищен';updateSummary();validate();el('message').textContent='Проект очищен. Заполните паспорт заново или восстановите вариант 03.'
+}
+function tab(name){
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+ el('passport').classList.toggle('active',name==='passport');el('placeholder').classList.toggle('active',name!=='passport');
+ const titles={hydrology:'Гидрология',geology:'Инженерно-геологические условия',alternatives:'Концепции перехода',calculations:'Учебные расчёты',analysis:'Сравнительный анализ',economics:'Экономическая оценка',assistant:'ИИ-помощник',report:'Итоговый отчёт'};
+ el('placeholderTitle').textContent=titles[name]||'Следующий этап'
+}
+function init(){
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(shape(d)&&fill(d)){saved(d.project.updatedAt);el('saveState').textContent='восстановлено из браузера'}}catch(_){}
+ updateSummary();document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+ ids.forEach(id=>el(id).addEventListener('input',()=>{updateSummary();if(validate())save(true);else el('saveState').textContent='есть ошибки ввода'}));
+ el('save').addEventListener('click',()=>save(false));el('export').addEventListener('click',exportJSON);
+ el('import').addEventListener('click',()=>el('file').click());el('file').addEventListener('change',e=>importJSON(e.target.files[0]));
+ el('print').addEventListener('click',()=>window.print());el('sample').addEventListener('click',sample);el('clear').addEventListener('click',clearProject)
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body></html>
